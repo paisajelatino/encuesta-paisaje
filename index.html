@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paisaje — Tu experiencia</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: #f5f3f0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+    }
+
+    .card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      padding: 52px 44px 48px;
+    }
+
+    .brand {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 36px;
+    }
+
+    .form-title {
+      font-size: 24px;
+      font-weight: 400;
+      color: #111;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .form-sub {
+      font-size: 12px;
+      color: #aaa;
+      margin-bottom: 36px;
+      letter-spacing: 0.02em;
+    }
+
+    .divider {
+      height: 1px;
+      background: #ebebeb;
+      margin-bottom: 28px;
+    }
+
+    .field { margin-bottom: 22px; }
+
+    .field-label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #111;
+      margin-bottom: 9px;
+    }
+
+    .field-label span {
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 9px;
+      color: #bbb;
+    }
+
+    select, input[type="email"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e0e0e0;
+      font-size: 13px;
+      color: #111;
+      font-family: inherit;
+      background: #fff;
+      border-radius: 0;
+      appearance: none;
+      -webkit-appearance: none;
+      transition: border-color 0.2s;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      cursor: pointer;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      outline: none;
+      border-color: #111;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+      line-height: 1.5;
+    }
+
+    ::placeholder { color: #ccc; }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid #e8e8e8;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+
+    .radio-opt:has(input:checked) {
+      border-color: #111;
+      background: #fafafa;
+    }
+
+    .radio-opt input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      border: 1.5px solid #ccc;
+      border-radius: 50%;
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: border-color 0.15s, border-width 0.15s;
+      background: #fff;
+    }
+
+    .radio-opt input[type="radio"]:checked {
+      border-color: #111;
+      border-width: 5px;
+    }
+
+    .radio-text {
+      font-size: 13px;
+      color: #111;
+      letter-spacing: 0.01em;
+    }
+
+    .error {
+      font-size: 10px;
+      color: #c0392b;
+      letter-spacing: 0.04em;
+      margin-top: 6px;
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 15px;
+      background: #111;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      margin-top: 12px;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+
+    .btn:hover { background: #333; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+    .success {
+      display: none;
+      text-align: center;
+      padding: 16px 0 8px;
+    }
+
+    .success-circle {
+      width: 56px;
+      height: 56px;
+      border: 1.5px solid #111;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 24px;
+    }
+
+    .success h2 {
+      font-size: 22px;
+      font-weight: 400;
+      color: #111;
+      margin-bottom: 10px;
+    }
+
+    .success p {
+      font-size: 13px;
+      color: #aaa;
+      line-height: 1.65;
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 36px 22px 40px; }
+      .form-title { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <p class="brand">Paisaje</p>
+
+  <div id="form-view">
+    <h1 class="form-title">Califica tu experiencia</h1>
+    <p class="form-sub">Tu opinión nos ayuda a mejorar</p>
+    <div class="divider"></div>
+
+    <!-- CANAL -->
+    <div class="field">
+      <label class="field-label">Canal de compra *</label>
+      <select id="tienda">
+        <option value="">Selecciona una opción</option>
+        <option value="Tienda Física">Tienda Física</option>
+        <option value="Tienda Ecommerce">Tienda Ecommerce</option>
+      </select>
+      <p class="error" id="err-tienda">Selecciona un canal</p>
+    </div>
+
+    <!-- EXPERIENCIA -->
+    <div class="field">
+      <label class="field-label">¿Cómo fue tu experiencia? *</label>
+      <div class="radio-group">
+        <label class="radio-opt">
+          <input type="radio" name="exp" value="Excelente">
+          <span class="radio-text">Excelente</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="exp" value="Me gustó, pero se puede mejorar">
+          <span class="radio-text">Me gustó, pero se puede mejorar</span>
+        </label>
+        <label class="radio-opt">
+          <input type="radio" name="exp" value="No me gustó">
+          <span class="radio-text">No me gustó</span>
+        </label>
+      </div>
+      <p class="error" id="err-exp">Selecciona tu experiencia</p>
+    </div>
+
+    <!-- COMENTARIO -->
+    <div class="field">
+      <label class="field-label">Comentario <span>(opcional)</span></label>
+      <textarea id="comentario" placeholder="¿Qué fue lo que más te gustó o mejorarías?"></textarea>
+    </div>
+
+    <!-- EMAIL -->
+    <div class="field">
+      <label class="field-label">Correo electrónico *</label>
+      <input type="email" id="email" placeholder="tu@correo.com">
+      <p class="error" id="err-email">Ingresa un correo válido</p>
+    </div>
+
+    <button class="btn" id="btn" onclick="enviar()">Enviar calificación</button>
+  </div>
+
+  <!-- SUCCESS -->
+  <div class="success" id="success-view">
+    <div class="success-circle">✓</div>
+    <h2>¡Gracias!</h2>
+    <p>Tu experiencia nos ayuda<br>a mejorar cada día.</p>
+  </div>
+</div>
+
+<script>
+  const URL_SCRIPT = 'https://script.google.com/macros/s/AKfycbxKe_557TLrHeawHEUwLMTF0Xx_08fS1CaddOO7cs3GK76THcjajOmpZMmLuCkip-GZfg/exec';
+
+  function show(id, visible) {
+    document.getElementById(id).style.display = visible ? 'block' : 'none';
+  }
+
+  function emailValido(e) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+  }
+
+  function enviar() {
+    var tienda     = document.getElementById('tienda').value;
+    var exp        = document.querySelector('input[name="exp"]:checked');
+    var comentario = document.getElementById('comentario').value.trim();
+    var email      = document.getElementById('email').value.trim();
+    var btn        = document.getElementById('btn');
+    var ok         = true;
+
+    show('err-tienda', false);
+    show('err-exp', false);
+    show('err-email', false);
+
+    if (!tienda)             { show('err-tienda', true); ok = false; }
+    if (!exp)                { show('err-exp', true);    ok = false; }
+    if (!emailValido(email)) { show('err-email', true);  ok = false; }
+    if (!ok) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+
+    fetch(URL_SCRIPT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tienda:      tienda,
+        experiencia: exp.value,
+        comentario:  comentario,
+        email:       email
+      })
+    })
+    .then(function() {
+      document.getElementById('form-view').style.display = 'none';
+      document.getElementById('success-view').style.display = 'block';
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = 'Enviar calificación';
+      alert('Error al enviar. Intenta de nuevo.');
+    });
+  }
+</script>
+
+</body>
+</html>
